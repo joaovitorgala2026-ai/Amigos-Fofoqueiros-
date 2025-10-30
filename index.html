@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Os Amigos Fofoqueiros 🎭</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Roboto', sans-serif; }
+body { background: linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb); color:#333; min-height:100vh; display:flex; flex-direction:column; }
+header { background: rgba(255,255,255,0.8); padding:20px; text-align:center; box-shadow:0 4px 6px rgba(0,0,0,0.1); position:sticky; top:0; z-index:1000; }
+header h1 { font-size:2.5rem; color:#ff3cac; text-shadow:2px 2px #fff; }
+nav { margin-top:10px; }
+nav a { margin:0 10px; text-decoration:none; color:#333; font-weight:bold; transition:color 0.3s; }
+nav a:hover { color:#ff3cac; }
+section { padding:50px 20px; text-align:center; }
+section h2 { font-size:2rem; margin-bottom:20px; color:#ff3cac; }
+section p { max-width:800px; margin:0 auto 20px; font-size:1.2rem; }
+.plataformas { display:flex; flex-wrap:wrap; justify-content:center; gap:30px; margin-top:30px; }
+.plataforma { background:#fff; padding:20px; border-radius:15px; width:300px; box-shadow:0 4px 8px rgba(0,0,0,0.2); text-align:center; }
+.btn { display:inline-block; padding:12px 25px; background:#ff3cac; color:#fff; border-radius:50px; text-decoration:none; font-weight:bold; transition: transform 0.3s, background 0.3s; cursor:pointer; }
+.btn:hover { transform: scale(1.1); background:#ff85d3; }
+.galeria { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; margin-top:20px; }
+.galeria img { width:200px; height:150px; object-fit:cover; border-radius:15px; box-shadow:0 4px 8px rgba(0,0,0,0.2); transition: transform 0.3s, box-shadow 0.3s; }
+.galeria img:hover { transform:scale(1.1); box-shadow:0 8px 16px rgba(0,0,0,0.4); }
+input, select { padding:8px; margin:5px 0; border-radius:8px; border:1px solid #ccc; }
+#siteConteudo { display:none; }
+#loginSection, #cadastroSection { text-align:center; padding:50px; }
+</style>
+</head>
+<body>
+
+<section id="loginSection">
+  <h2>Bem-vindo ao site dos Amigos Fofoqueiros 🎭</h2>
+  <input type="text" id="usuario" placeholder="Usuário"><br>
+  <input type="password" id="senha" placeholder="Senha"><br>
+  <button class="btn" onclick="login()">Entrar</button>
+  <p>ou <span style="color:#ff3cac; cursor:pointer;" onclick="mostrarCadastro()">crie seu login</span></p>
+</section>
+
+<section id="cadastroSection" style="display:none;">
+  <h2>Crie seu login 📝</h2>
+  <input type="text" id="novoUsuario" placeholder="Escolha um usuário"><br>
+  <input type="password" id="novaSenha" placeholder="Escolha uma senha"><br>
+  <button class="btn" onclick="cadastrar()">Cadastrar</button>
+  <p style="margin-top:10px; color:#333; cursor:pointer;" onclick="voltarLogin()">Voltar para login</p>
+</section>
+
+<div id="siteConteudo">
+  <header>
+    <h1>Os Amigos Fofoqueiros 🎭</h1>
+    <nav>
+      <a href="#geral">Geral</a>
+      <a href="#reunioes">Reuniões</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#tarefas">Tarefas</a>
+      <a href="#advertencias">Advertências</a>
+      <a href="#chamada">Chamada de Presença</a>
+      <a href="#observatorio">Observatório</a>
+    </nav>
+  </header>
+
+  <section id="geral">
+    <h2>Plataforma Geral 📰</h2>
+    <p>Admins: postar novidades, gerenciar reuniões, galeria, eventos e conteúdo do grupo.</p>
+    <div id="conteudoGeral">Bem-vindo, Admin! Aqui você controla tudo do grupo. 😎</div>
+  </section>
+
+  <section id="reunioes">
+    <h2>Plataforma de Reuniões 🔒</h2>
+    <p>Área restrita para participantes convidados.</p>
+    <div class="plataforma">
+      <h3>Reunião Secreta</h3>
+      <button class="btn" onclick="entrarReuniao()">Entrar na Reunião</button>
+      <div id="reuniao" style="display:none; margin-top:20px;">Reunião ativa! (Simulação)</div>
+    </div>
+  </section>
+
+  <section id="galeria">
+    <h2>Galeria do Grupo 📸</h2>
+    <div class="galeria">
+      <img src="https://via.placeholder.com/200x150?text=Foto+1" alt="Foto 1">
+      <img src="https://via.placeholder.com/200x150?text=Foto+2" alt="Foto 2">
+      <img src="https://via.placeholder.com/200x150?text=Foto+3" alt="Foto 3">
+    </div>
+  </section>
+
+  <section id="tarefas">
+    <h2>Plataforma de Tarefas 📋</h2>
+    <div id="adminAreaTarefas">
+      <input type="text" id="tarefaInput" placeholder="Nova tarefa">
+      <button class="btn" onclick="adicionarTarefa()">Adicionar Tarefa</button>
+    </div>
+    <ul id="listaTarefas" style="margin-top:20px; text-align:left;"></ul>
+  </section>
+
+  <section id="advertencias">
+    <h2>Advertências ⚠️</h2>
+    <div id="adminAreaAdv">
+      <input type="text" id="nomeAdv" placeholder="Nome do participante">
+      <input type="text" id="mensagemAdv" placeholder="Mensagem de advertência">
+      <button class="btn" onclick="aplicarAdvertencia()">Aplicar Advertência</button>
+    </div>
+    <ul id="listaAdvertencias" style="margin-top:20px; text-align:left;"></ul>
+  </section>
+
+  <section id="chamada">
+    <h2>Chamada de Presença 📋</h2>
+    <div id="adminAreaChamada">
+      <input type="text" id="nomePresenca" placeholder="Nome do participante">
+      <select id="statusPresenca">
+        <option value="Presente">Presente ✅</option>
+        <option value="Ausente">Ausente ❌</option>
+      </select>
+      <button class="btn" onclick="marcarPresenca()">Marcar</button>
+    </div>
+    <ul id="listaPresencas" style="margin-top:20px; text-align:left;"></ul>
+  </section>
+
+  <section id="observatorio">
+    <h2>Observatório Admin 👀</h2>
+    <div id="adminAreaObs">
+      <button class="btn" onclick="acessarObservatorio()">Acessar Observatório</button>
+    </div>
+    <div id="painelObservatorio" style="display:none; margin-top:20px; text-align:left;">
+      <ul id="atividadeParticipantes"></ul>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Os Amigos Fofoqueiros 🎭</p>
